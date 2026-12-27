@@ -1,11 +1,12 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-from config import settings
+from src.config import settings
 
 # Criar a engine de conexão com o PostgreSQL
 engine = create_engine(
     settings.DATABASE_URL,
     pool_pre_ping=True,  # Testa a conexão antes de usar para evitar conexões mortas
+    connect_args={"connect_timeout": 5},  # Sem isto, um host inacessível bloqueia o pedido
 )
 
 # Fábrica de sessões para interagir com o banco
