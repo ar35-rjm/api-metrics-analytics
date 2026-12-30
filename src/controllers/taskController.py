@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from src.services.taskService import TaskCreate, TaskService
 
 router = APIRouter(prefix="/api/v1/tasks", tags=["tasks"])

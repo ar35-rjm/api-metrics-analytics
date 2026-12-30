@@ -12,6 +12,8 @@ ENDPOINTS = [
     {"method": "GET", "path": "/api/v1/tasks/"},
     # Adiciona aqui as tuas rotas reais, ex:
     {"method": "POST", "path": "/api/v1/tasks/", "json": {"title": "example task"}},
+    # Rota inexistente (404), para o error_count não ser sempre 0
+    {"method": "GET", "path": "/api/v1/tasks/999"},
 ]
 
 async def send_request(client: httpx.AsyncClient):
@@ -20,14 +22,11 @@ async def send_request(client: httpx.AsyncClient):
     method = endpoint["method"]
     json_payload = endpoint.get("json")
 
-    start_time = time.time()
+    start_time = time.perf_counter()
     try:
-        if method == "GET":
-            response = await client.get(url)
-        elif method == "POST":
-            response = await client.post(url, json=json_payload)
-        
-        elapsed = (time.time() - start_time) * 1000
+        response = await client.request(method, url, json=json_payload)
+
+        elapsed = (time.perf_counter() - start_time) * 1000
         print(f"[{response.status_code}] {method} {endpoint['path']} - {elapsed:.2f}ms")
     except Exception as e:
         print(f"Erro na requisição ({method} {endpoint['path']}): {e}")

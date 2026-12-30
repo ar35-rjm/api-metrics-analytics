@@ -3,8 +3,11 @@ from src.middlewares.metricsMiddleware import MetricsMiddleware
 from src.controllers.taskController import router as task_router
 from src.controllers.healthCheckController import router as health_check_router
 
-app = FastAPI(title="API Metrics & Logging Producer", version="1.0.0")
-app = FastAPI(redirect_slashes=False)
+app = FastAPI(
+    title="API Metrics & Logging Producer",
+    version="1.0.0",
+    redirect_slashes=False,
+)
 
 app.add_middleware(MetricsMiddleware)
 app.include_router(task_router)
